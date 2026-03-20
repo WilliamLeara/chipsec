@@ -36,7 +36,7 @@ class BaseCommand:
         try:
             self.func()
         except Exception:
-            self.logger.log_error('An error occured during the execution of the command!')
+            self.logger.log_error('An error occurred during the execution of the command!')
             self.logger.log_error('Please run with the debug option for further details')
             if logger().DEBUG:
                 traceback.print_exc()

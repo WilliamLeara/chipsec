@@ -219,7 +219,7 @@ class HyperV(BaseModuleDebug):
         return result
 
     ##
-    # hv_recv_msg - recieve message if exist otherwise empty string
+    # hv_recv_msg - receive message if exist otherwise empty string
     ##
     def hv_recv_msg(self, sint):
         buffer = self.cs.hals.memory.read_physical_mem(self.simp + 0x100 * sint, 0x100)
@@ -242,7 +242,7 @@ class HyperV(BaseModuleDebug):
         return result
 
     ##
-    # hv_recv_events - recieve all current events
+    # hv_recv_events - receive all current events
     ##
     def hv_recv_events(self, sint):
         events = set()
@@ -312,7 +312,7 @@ class VMBus(HyperV):
         return result == HV_STATUS_SUCCESS
 
     ##
-    # vmbus_recv_msg - recieve message. it may return empty string in case of timeout
+    # vmbus_recv_msg - receive message. it may return empty string in case of timeout
     ##
     def vmbus_recv_msg(self, timeout=0):
         start_time = time.time()
@@ -362,7 +362,7 @@ class VMBus(HyperV):
         return True
 
     ##
-    # vmbus_recv_events - recieve all current events
+    # vmbus_recv_events - receive all current events
     ##
     def vmbus_recv_events(self):
         return self.hv_recv_events(VMBUS_MESSAGE_SINT)
